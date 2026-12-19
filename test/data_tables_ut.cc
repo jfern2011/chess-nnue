@@ -946,6 +946,78 @@ TEST(data_tables, kBishopRangeMask) {
     }
 }
 
+TEST(data_tables, kCastlingMaskBlack) {
+    constexpr std::uint8_t kDefaultMask =
+        chess::CastlingRights::kingside | chess::CastlingRights::queenside;
+
+    for (auto sq = chess::Square::H1; sq <= chess::Square::A8; sq++) {
+        if (sq != chess::Square::H8 &&
+            sq != chess::Square::E8 &&
+            sq != chess::Square::A8) {
+            const std::uint8_t mask =
+              chess::data_tables::kCastlingMask<chess::Player::kBlack>[sq];
+
+            ASSERT_EQ(kDefaultMask & mask, kDefaultMask);
+        }
+    }
+
+    const std::uint8_t h8_mask =
+        chess::data_tables::kCastlingMask<
+            chess::Player::kBlack>[chess::Square::H8];
+    const std::uint8_t e8_mask =
+        chess::data_tables::kCastlingMask<
+            chess::Player::kBlack>[chess::Square::E8];
+    const std::uint8_t a8_mask =
+        chess::data_tables::kCastlingMask<
+            chess::Player::kBlack>[chess::Square::A8];
+
+    EXPECT_EQ(kDefaultMask & h8_mask,
+              kDefaultMask ^ (chess::CastlingRights::kingside));
+
+    EXPECT_EQ(kDefaultMask & e8_mask,
+              kDefaultMask ^ (chess::CastlingRights::queenside |
+                              chess::CastlingRights::kingside));
+
+    EXPECT_EQ(kDefaultMask & a8_mask,
+              kDefaultMask ^ (chess::CastlingRights::queenside));
+}
+
+TEST(data_tables, kCastlingMaskWhite) {
+    constexpr std::uint8_t kDefaultMask =
+        chess::CastlingRights::kingside | chess::CastlingRights::queenside;
+
+    for (auto sq = chess::Square::H1; sq <= chess::Square::A8; sq++) {
+        if (sq != chess::Square::H1 &&
+            sq != chess::Square::E1 &&
+            sq != chess::Square::A1) {
+            const std::uint8_t mask =
+              chess::data_tables::kCastlingMask<chess::Player::kWhite>[sq];
+
+            ASSERT_EQ(kDefaultMask & mask, kDefaultMask);
+        }
+    }
+
+    const std::uint8_t h1_mask =
+        chess::data_tables::kCastlingMask<
+            chess::Player::kWhite>[chess::Square::H1];
+    const std::uint8_t e1_mask =
+        chess::data_tables::kCastlingMask<
+            chess::Player::kWhite>[chess::Square::E1];
+    const std::uint8_t a1_mask =
+        chess::data_tables::kCastlingMask<
+            chess::Player::kWhite>[chess::Square::A1];
+
+    EXPECT_EQ(kDefaultMask & h1_mask,
+              kDefaultMask ^ (chess::CastlingRights::kingside));
+
+    EXPECT_EQ(kDefaultMask & e1_mask,
+              kDefaultMask ^ (chess::CastlingRights::queenside |
+                              chess::CastlingRights::kingside));
+
+    EXPECT_EQ(kDefaultMask & a1_mask,
+              kDefaultMask ^ (chess::CastlingRights::queenside));
+}
+
 TEST(data_tables, kCastleLongDest) {
     EXPECT_EQ(chess::util::ToIntType(
               chess::data_tables::kCastleLongDest<chess::Player::kWhite>),

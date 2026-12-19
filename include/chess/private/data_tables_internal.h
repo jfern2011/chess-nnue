@@ -901,6 +901,42 @@ constexpr std::uint64_t InitAttacksFromKnight(int square) {
 }
 
 /**
+ * Get castling rights bitmasks. These allow for fast incremental updates to
+ * each player's castling rights when a move is made
+ *
+ * @{
+ */
+
+template <Player P>
+constexpr std::uint8_t InitCastlingMask(int square) {
+    return 0u;
+}
+
+template <>
+constexpr std::uint8_t InitCastlingMask<Player::kWhite>(int square) {
+    if (square == Square::A1) return CastlingRights::kingside;
+    if (square == Square::E1) return 0u;
+    if (square == Square::H1) return CastlingRights::queenside;
+
+    return CastlingRights::kingside |
+           CastlingRights::queenside;
+}
+
+template <>
+constexpr std::uint8_t InitCastlingMask<Player::kBlack>(int square) {
+    if (square == Square::A8) return CastlingRights::kingside;
+    if (square == Square::E8) return 0u;
+    if (square == Square::H8) return CastlingRights::queenside;
+
+    return CastlingRights::kingside |
+           CastlingRights::queenside;
+}
+
+/**
+ * @}
+ */
+
+/**
  * Helper function used to ensure a square index is in bounds
  *
  * @param[in] square The square to check

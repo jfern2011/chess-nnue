@@ -100,6 +100,15 @@ struct PieceEnum {
 
 using Piece = PieceEnum::Type;
 
+struct CastlingRightsEnum {
+    enum Mask : std::uint8_t {
+        kingside  = 1 << 0,
+        queenside = 1 << 1
+    };
+};
+
+using CastlingRights = CastlingRightsEnum::Mask;
+
 enum class Increment {
     kMinus1,
     kMinus7,

@@ -113,6 +113,25 @@ constexpr auto kBishopRangeMask =
     internal::CreateTable<64>(internal::BishopRangeMask);
 
 /**
+ * Castling rights bitmasks
+ *
+ * @{
+ */
+
+template <Player P>
+auto kCastlingMask = std::array<std::uint8_t, 64>();
+
+template<> constexpr auto kCastlingMask<Player::kWhite> =
+    internal::CreateTable<64>(internal::InitCastlingMask<Player::kWhite>);
+
+template<> constexpr auto kCastlingMask<Player::kBlack> =
+    internal::CreateTable<64>(internal::InitCastlingMask<Player::kBlack>);
+
+/**
+ * @}
+ */
+
+/**
  * The destination square when castling long
  *
  * @{
